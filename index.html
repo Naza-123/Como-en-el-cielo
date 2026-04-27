@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como en el Cielo</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#fff5f7; color:#333; }
+    header { display:flex; justify-content:space-between; padding:20px 40px; background:white; box-shadow:0 2px 10px rgba(0,0,0,0.05);} 
+    nav a { margin:0 10px; text-decoration:none; color:#444; font-weight:bold; }
+    .hero { display:flex; padding:40px; align-items:center; justify-content:space-between; }
+    .hero-text h1 { font-size:42px; color:#c94f7c; }
+    .btn { padding:12px 20px; border-radius:10px; border:none; cursor:pointer; margin-right:10px; }
+    .btn-primary { background:#ff6b9a; color:white; }
+    .btn-secondary { background:white; border:2px solid #ff6b9a; color:#ff6b9a; }
+    .products { padding:40px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:20px; }
+    .card { background:white; border-radius:15px; padding:15px; box-shadow:0 4px 15px rgba(0,0,0,0.05);} 
+    .card img { width:100%; border-radius:10px; }
+    .order { padding:40px; background:#fff0f5; }
+    form { display:flex; flex-direction:column; max-width:400px; gap:10px; }
+    input, select, textarea { padding:10px; border-radius:8px; border:1px solid #ccc; }
+    footer { text-align:center; padding:20px; background:#ffe3ec; margin-top:40px; }
+    .whatsapp { position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px; border-radius:50%; font-size:20px; text-decoration:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Como en el Cielo</h2>
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#pedido">Pedidos</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Repostería artesanal hecha con amor</h1>
+    <p>Pedidos personalizados para cada ocasión</p>
+    <button class="btn btn-primary" onclick="scrollToSection('pedido')">Hacer pedido</button>
+    <button class="btn btn-secondary" onclick="scrollToSection('productos')">Ver productos</button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c" width="300">
+</section>
+
+<section class="products" id="productos">
+  <h2>Productos</h2>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa"><h3>Brownies</h3><p>Desde $2000</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729"><h3>Alfajores</h3><p>Desde $600</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1559628233-100c798642d4"><h3>Tartas</h3><p>Desde $3500</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1606312619344-1f0c1f0c1f0c"><h3>Cupcakes</h3><p>Desde $1500</p></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e"><h3>Bombones</h3><p>Desde $2500</p></div>
+  </div>
+</section>
+
+<section class="order" id="pedido">
+  <h2>Realizar pedido</h2>
+  <form onsubmit="enviarPedido(event)">
+    <input id="nombre" type="text" placeholder="Nombre" required>
+    <input id="telefono" type="tel" placeholder="Teléfono" required>
+    <select id="producto" required>
+      <option value="">Seleccionar producto</option>
+      <option>Brownies</option>
+      <option>Alfajores</option>
+      <option>Tartas</option>
+      <option>Cupcakes</option>
+      <option>Bombones</option>
+    </select>
+    <input id="fecha" type="date" required>
+    <textarea id="detalle" placeholder="Detalles o personalización"></textarea>
+    <button class="btn btn-primary" type="submit">Enviar pedido</button>
+  </form>
+</section>
+
+<a class="whatsapp" href="https://wa.me/549XXXXXXXXXX" target="_blank">??</a>
+
+<footer>
+  <p>© 2026 Como en el Cielo</p>
+</footer>
+
+<script>
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+function enviarPedido(e){
+  e.preventDefault();
+
+  let nombre = document.getElementById('nombre').value;
+  let telefono = document.getElementById('telefono').value;
+  let producto = document.getElementById('producto').value;
+  let fecha = document.getElementById('fecha').value;
+  let detalle = document.getElementById('detalle').value;
+
+  let mensaje = `Hola! Soy ${nombre}. Quiero hacer un pedido:%0AProducto: ${producto}%0AFecha: ${fecha}%0ADetalles: ${detalle}`;
+
+  window.open(`https://wa.me/542664202662?text=${mensaje}`, '_blank');
+}
+</script>
+
+</body>
+</html>
