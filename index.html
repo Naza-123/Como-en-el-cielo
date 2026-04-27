@@ -14,9 +14,10 @@
     .btn-primary { background:#ff6b9a; color:white; }
     .btn-secondary { background:white; border:2px solid #ff6b9a; color:#ff6b9a; }
     .products { padding:40px; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:20px; }
-    .card { background:white; border-radius:15px; padding:15px; box-shadow:0 4px 15px rgba(0,0,0,0.05);} 
-    .card img { width:100%; border-radius:10px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:20px; }
+    .card { background:white; border-radius:15px; padding:15px; box-shadow:0 4px 15px rgba(0,0,0,0.08);} 
+    .card img { width:100%; border-radius:10px; height:160px; object-fit:cover; }
+    .price { color:#c94f7c; font-weight:bold; }
     .order { padding:40px; background:#fff0f5; }
     form { display:flex; flex-direction:column; max-width:400px; gap:10px; }
     input, select, textarea { padding:10px; border-radius:8px; border:1px solid #ccc; }
@@ -37,22 +38,60 @@
 
 <section class="hero">
   <div class="hero-text">
-    <h1>Repostería artesanal hecha con amor</h1>
-    <p>Pedidos personalizados para cada ocasión</p>
+    <h1>ReposterÃ­a artesanal hecha con amor</h1>
+    <p>Pedidos personalizados para cada ocasiÃ³n</p>
     <button class="btn btn-primary" onclick="scrollToSection('pedido')">Hacer pedido</button>
     <button class="btn btn-secondary" onclick="scrollToSection('productos')">Ver productos</button>
   </div>
-  <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c" width="300">
+  <img src="https://images.unsplash.com/photo-1542826438-1c1f3b6b8f2b" width="300">
 </section>
 
 <section class="products" id="productos">
   <h2>Productos</h2>
   <div class="grid">
-    <div class="card"><img src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa"><h3>Brownies</h3><p>Desde $2000</p></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729"><h3>Alfajores</h3><p>Desde $600</p></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1559628233-100c798642d4"><h3>Tartas</h3><p>Desde $3500</p></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1606312619344-1f0c1f0c1f0c"><h3>Cupcakes</h3><p>Desde $1500</p></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e"><h3>Bombones</h3><p>Desde $2500</p></div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa">
+      <h3>Brownies</h3>
+      <p class="price">$2.500</p>
+      <p>HÃºmedos, intensos y con chocolate premium</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729">
+      <h3>Alfajores de maicena</h3>
+      <p class="price">$800 c/u</p>
+      <p>Rellenos de dulce de leche artesanal</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1559628233-100c798642d4">
+      <h3>Tartas</h3>
+      <p class="price">$4.500</p>
+      <p>Base crocante con rellenos a elecciÃ³n</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75">
+      <h3>Cupcakes</h3>
+      <p class="price">$1.800 c/u</p>
+      <p>Decorados y personalizados</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e">
+      <h3>Bombones</h3>
+      <p class="price">$3.000</p>
+      <p>Chocolate artesanal de alta calidad</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1606312619344-1f0c1f0c1f0c">
+      <h3>Budines</h3>
+      <p class="price">$3.200</p>
+      <p>Caseros, esponjosos y con toppings</p>
+    </div>
+
   </div>
 </section>
 
@@ -60,7 +99,7 @@
   <h2>Realizar pedido</h2>
   <form onsubmit="enviarPedido(event)">
     <input id="nombre" type="text" placeholder="Nombre" required>
-    <input id="telefono" type="tel" placeholder="Teléfono" required>
+    <input id="telefono" type="tel" placeholder="TelÃ©fono" required>
     <select id="producto" required>
       <option value="">Seleccionar producto</option>
       <option>Brownies</option>
@@ -68,17 +107,18 @@
       <option>Tartas</option>
       <option>Cupcakes</option>
       <option>Bombones</option>
+      <option>Budines</option>
     </select>
     <input id="fecha" type="date" required>
-    <textarea id="detalle" placeholder="Detalles o personalización"></textarea>
+    <textarea id="detalle" placeholder="Detalles o personalizaciÃ³n"></textarea>
     <button class="btn btn-primary" type="submit">Enviar pedido</button>
   </form>
 </section>
 
-<a class="whatsapp" href="https://wa.me/549XXXXXXXXXX" target="_blank">??</a>
+<a class="whatsapp" href="https://wa.me/549XXXXXXXXXX" target="_blank">ðŸ’¬</a>
 
 <footer>
-  <p>© 2026 Como en el Cielo</p>
+  <p>Â© 2026 Como en el Cielo</p>
 </footer>
 
 <script>
@@ -86,16 +126,14 @@ function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavi
 
 function enviarPedido(e){
   e.preventDefault();
-
   let nombre = document.getElementById('nombre').value;
-  let telefono = document.getElementById('telefono').value;
   let producto = document.getElementById('producto').value;
   let fecha = document.getElementById('fecha').value;
   let detalle = document.getElementById('detalle').value;
 
-  let mensaje = `Hola! Soy ${nombre}. Quiero hacer un pedido:%0AProducto: ${producto}%0AFecha: ${fecha}%0ADetalles: ${detalle}`;
+  let mensaje = `Hola! Soy ${nombre}. Quiero pedir:%0AProducto: ${producto}%0AFecha: ${fecha}%0ADetalles: ${detalle}`;
 
-  window.open(`https://wa.me/542664202662?text=${mensaje}`, '_blank');
+  window.open(`https://wa.me/549XXXXXXXXXX?text=${mensaje}`, '_blank');
 }
 </script>
 
